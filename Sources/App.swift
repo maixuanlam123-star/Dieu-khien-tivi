@@ -36,7 +36,7 @@ final class RemoteController: UIViewController, WKNavigationDelegate {
     private let voice = Voice()
     private let tap = UIImpactFeedbackGenerator(style: .light)
     private var ready = false
-    private let bg = UIColor(red: 0x16 / 255, green: 0x21 / 255, blue: 0x1f / 255, alpha: 1)
+    private let bg = UIColor(red: 0x23 / 255, green: 0x29 / 255, blue: 0x2c / 255, alpha: 1)
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
@@ -66,6 +66,11 @@ final class RemoteController: UIViewController, WKNavigationDelegate {
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(web)
+        // Dải dưới cùng (vạch Home) trùng màu với thanh chuyển màn
+        let foot = UIView()
+        foot.backgroundColor = UIColor(red: 0x0e / 255, green: 0x12 / 255, blue: 0x14 / 255, alpha: 1)
+        foot.translatesAutoresizingMaskIntoConstraints = false
+        view.insertSubview(foot, belowSubview: web)
         let bottom = web.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
         bottom.priority = .defaultHigh
         NSLayoutConstraint.activate([
@@ -73,7 +78,11 @@ final class RemoteController: UIViewController, WKNavigationDelegate {
             web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             web.bottomAnchor.constraint(lessThanOrEqualTo: view.keyboardLayoutGuide.topAnchor),
-            bottom
+            bottom,
+            foot.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+            foot.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            foot.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            foot.trailingAnchor.constraint(equalTo: view.trailingAnchor)
         ])
         voice.onListen = { [weak self] in self?.emit("listen", true) }
         voice.onFail = { [weak self] in self?.emit("error", "novoice") }

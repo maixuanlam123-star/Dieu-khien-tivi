@@ -1,36 +1,31 @@
-name: Tao file IPA
-on:
-  push:
-  workflow_dispatch:
+name: Chay thu
+on: push
 permissions:
   contents: write
 jobs:
-  ipa:
+  sim:
+    if: "!contains(github.event.head_commit.message, 'ket qua')"
     runs-on: macos-15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Bien dich
-        run: |
-          set -e
-          APP=build/Payload/DieuKhienTivi.app
-          mkdir -p "$APP"
-          xcrun -sdk iphoneos swiftc -swift-version 5 -O -parse-as-library \
-            -target arm64-apple-ios15.0 -module-name DieuKhienTivi \
-            Sources/*.swift -o "$APP/DieuKhienTivi"
-          cp Resources/* "$APP/"
-          cp Info.plist "$APP/Info.plist"
-          plutil -convert binary1 "$APP/Info.plist"
-          codesign -f -s - "$APP"
-          (cd build && zip -qry ../DieuKhienTivi.ipa Payload)
-          ls -la DieuKhienTivi.ipa
-      - uses: actions/upload-artifact@v4
-        with:
-          name: DieuKhienTivi
-          path: DieuKhienTivi.ipa
-      - name: Dua len muc Releases
-        if: github.ref_name == github.event.repository.default_branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release view ios >/dev/null 2>&1 || gh release create ios --title "Dieu khien Tivi cho iPhone" --notes "Tai DieuKhienTivi.ipa roi ky va cai bang Sideloadly."
-          gh release upload ios DieuKhienTivi.ipa --clobber
+      - run: |
+          set -x
+          A=b/DieuKhienTivi.app; mkdir -p $A out
+          xcrun -sdk iphonesimulator swiftc -swift-version 5 -parse-as-library -target arm64-apple-ios15.0-simulator -module-name DieuKhienTivi Sources/*.swift -o $A/DieuKhienTivi 2> out/build.txt
+          cp Resources/* $A/; cp Info.plist $A/
+          plutil -replace CFBundleSupportedPlatforms -json '["iPhoneSimulator"]' $A/Info.plist
+          codesign -f -s - $A
+          (cd test && npm i ws >/dev/null 2>&1 && openssl req -x509 -newkey rsa:2048 -nodes -keyout a.key -out a.crt -days 30 -subj /CN=tva 2>/dev/null)
+          (cd test && nohup node tv.js tls a new > ../out/tv.txt 2>&1 &)
+          D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;print([d['udid'] for k,v in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in v if 'iPhone' in d['name']][-1])")
+          xcrun simctl boot $D; xcrun simctl bootstatus $D
+          xcrun simctl install $D $A
+          xcrun simctl launch $D vn.dieukhientivi.app; sleep 12; xcrun simctl io $D screenshot out/1.png
+          xcrun simctl terminate $D vn.dieukhientivi.app
+          H=$(python3 -c "import json;print(json.dumps([{'id':'t1','ip':'127.0.0.1','name':'Tivi thu'}]).encode().hex())")
+          xcrun simctl launch $D vn.dieukhientivi.app -tvs "<$H>" -current t1; sleep 10; xcrun simctl io $D screenshot out/2.png
+          ls ~/Library/Logs/DiagnosticReports | grep -i dieu > out/crash.txt
+          sips -Z 1000 out/*.png
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add out; git commit -qm "ket qua"; git push

@@ -1,0 +1,13 @@
+LISTEN
+REG signed=true perms=52
+REG signed=false perms=27
+PAIR prompt
+REQ ptr ssap://com.webos.service.networkinput/getPointerInputSocket {}
+REQ vol ssap://audio/getVolume {}
+REQ pow ssap://com.webos.service.tvpower/power/getPowerState {}
+REQ kb ssap://com.webos.service.ime/registerRemoteKeyboard {}
+REQ app ssap://com.webos.applicationManager/getForegroundAppInfo {}
+REQ net ssap://com.webos.service.connectionmanager/getinfo {}
+REQ apps ssap://com.webos.applicationManager/listLaunchPoints {}
+REQ inp ssap://tv/getExternalInputList {}
+PTR open

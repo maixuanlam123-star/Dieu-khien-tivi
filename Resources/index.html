@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Điều khiển Tivi</title>
+<style>
+:root{--bg:#16211f;--key:#243532;--edge:#35504a;--down:#3f5f58;--ink:#eef3ec;--dim:#a3b5ae;--sun:#f2b33d;--red:#d9503f;--ok:#7fce9a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.35 Roboto,"Noto Sans",sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column}
+button{font:inherit;color:inherit;border:0;background:var(--key);border-radius:16px;touch-action:manipulation;min-height:48px;min-width:48px}
+button.on,button:active{background:var(--down)}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto;pointer-events:none}
+header{display:flex;align-items:center;padding:10px 16px 6px}
+#tv{flex:1;min-width:0;background:none;text-align:left;padding:4px 0}
+#tv b{display:block;font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tv span{font-size:14px;color:var(--dim)}
+#tv i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:7px}
+.connected #tv i{background:var(--ok)}.connecting #tv i,.waking #tv i,.pairing #tv i{background:var(--sun)}
+#pw{width:56px;height:56px;border-radius:50%;background:var(--red);margin-left:12px}
+#pw:active{background:#a83a2c}
+main{flex:1;min-height:0;position:relative}
+.pg{display:none;position:absolute;top:0;left:0;right:0;bottom:0;padding:6px 16px 10px;flex-direction:column;max-width:460px;margin:auto}
+.pg.show{display:flex}
+.row{display:flex;margin:0 -5px}.row>*{flex:1;margin:0 5px}
+#p-main{justify-content:space-between}
+#pad{position:relative;flex-shrink:0;width:230px;height:230px;width:min(64vw,36vh,290px);height:min(64vw,36vh,290px);margin:4px auto;border-radius:50%;background:var(--key);overflow:hidden}
+#pad button{position:absolute;background:none;border-radius:0;padding:0}
+#pad .u,#pad .d{left:25%;width:50%;height:31%}#pad .u{top:0}#pad .d{bottom:0}
+#pad .l,#pad .r{top:25%;height:50%;width:31%}#pad .l{left:0}#pad .r{right:0}
+#pad .on{background:var(--down)}
+#pad .ok{left:31%;top:31%;width:38%;height:38%;border-radius:50%;background:var(--sun);color:#16211f;font-weight:700;font-size:20px;min-width:0;min-height:0}
+#pad .ok.on{background:#ffd27a}
+.rock{display:flex;flex-direction:column;background:var(--key);border-radius:24px;overflow:hidden;text-align:center}
+.rock button{border-radius:0;flex:1;min-height:52px}
+.rock span{font-size:14px;color:var(--dim);line-height:20px}
+.mid{display:flex;flex-direction:column}.mid button{flex:1}.mid button+button{margin-top:10px}
+.sm{font-size:14px}
+.app{font-weight:600}
+#p-num{justify-content:center}
+#p-num .row{margin-bottom:12px}#p-num .row button{height:min(11vh,76px);font-size:26px;font-weight:500}
+#p-num .row button.sm{font-size:14px}
+.col button{height:48px!important;font-size:14px!important}
+.col b{display:block;width:26px;height:6px;border-radius:3px;margin:0 auto 5px;pointer-events:none}
+#touch{flex:1;border-radius:24px;background:var(--key);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--dim);touch-action:none;padding:8px;min-height:0;overflow:hidden;margin-bottom:12px}
+#type{display:flex;margin-bottom:10px}
+input{font:inherit;color:var(--ink);background:#0f1816;border:1px solid var(--edge);border-radius:14px;padding:0 14px;height:50px;width:100%;min-width:0;-webkit-user-select:text;user-select:text}
+input:focus{outline:2px solid var(--sun);outline-offset:-1px}
+input::placeholder{color:#8a9d96}
+#type button{margin-left:8px;width:56px;flex-shrink:0}
+.pri{background:var(--sun)!important;color:#16211f;font-weight:600}
+.list{overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.list h2{font-size:14px;font-weight:500;color:var(--dim);margin:14px 2px 8px}
+.list h2:first-child{margin-top:4px}
+.ah{display:flex;align-items:center;margin-bottom:8px}.ah h2{flex:1;margin:0 12px 0 2px!important}.ah button{padding:0 18px;font-size:14px}
+.gr{display:flex;flex-wrap:wrap;margin:0 -4px}.gr .it{width:calc(50% - 8px);margin:0 4px 8px;padding:10px 14px;min-height:58px}
+.so{position:relative}.sr{display:flex;align-items:center;background:var(--key);border-radius:16px;margin-bottom:8px;padding:4px 4px 4px 16px;min-height:56px}
+.sr span{flex:1;min-width:0;overflow-wrap:anywhere}.sr button{background:none}.grip{font-size:20px;color:var(--sun);touch-action:none}
+.drag{background:var(--down);position:relative;z-index:3}
+.app{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px;min-width:0}
+.it{display:block;width:100%;text-align:left;padding:13px 16px;margin-bottom:8px;overflow-wrap:anywhere}
+nav{display:flex;border-top:1px solid #2a3d39;padding:4px 8px}
+nav button{flex:1;background:none;font-size:13px;color:var(--dim);padding:6px 0;border-radius:12px}
+nav button svg{margin-bottom:2px}nav .sel{color:var(--sun)}
+#sheet{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);display:none;flex-direction:column;padding:16px;z-index:5;overflow-y:auto}
+#sheet.show{display:flex}
+#sheet>*{width:100%;max-width:460px;margin-left:auto;margin-right:auto;flex-shrink:0}
+#sheet h1{font-size:24px;font-weight:600;margin-bottom:8px}
+#sheet p{color:var(--dim);margin-bottom:16px}
+#sheet label{display:block;font-size:14px;color:var(--dim);margin:0 0 6px}
+#sheet input{margin-bottom:16px}
+#sheet .b{padding:0 16px;height:52px;margin-bottom:10px}
+.tvr{display:flex;margin-bottom:8px}.tvr .it{margin:0}.tvr .it small{display:block;color:var(--dim);font-size:14px}
+.tvr .e{margin-left:8px;padding:0 16px;font-size:14px}
+.cur{box-shadow:inset 0 0 0 2px var(--sun)}
+.spin{height:4px;border-radius:2px;background:var(--key);overflow:hidden;margin-bottom:16px}
+.spin:after{content:"";display:block;width:35%;height:100%;background:var(--sun);animation:s 1.2s infinite ease-in-out alternate}
+@keyframes s{to{transform:translateX(186%)}}
+@media (max-height:680px){#pad{width:160px;height:160px;margin:0 auto}#p-main button{min-height:42px}.rock button{min-height:42px!important}.mid button+button{margin-top:8px}}
+@media (max-height:470px){nav{display:none}}
+@media (prefers-reduced-motion:reduce){.spin:after{animation:none;width:100%}}
+#toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:428px;margin:auto;background:var(--ink);color:#16211f;border-radius:14px;padding:12px 16px;display:none;z-index:9}
+#toast.show{display:block}
+</style></head>
+<body>
+<header><button id="tv"><b></b><span><i></i><em style="font-style:normal"></em></span></button>
+<button id="pw" aria-label="Bật tắt tivi"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 6.8a8 8 0 1 0 11 0"/></svg></button></header>
+<main>
+<section class="pg show" id="p-main">
+ <div class="row"><button data-k="HOME" class="sm">Trang chủ</button><button id="src" class="sm">Nguồn vào</button><button data-k="MENU" class="sm">Cài đặt</button></div>
+ <div id="pad">
+  <button class="u" data-k="UP" data-r aria-label="Lên"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button class="l" data-k="LEFT" data-r aria-label="Trái"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="r" data-k="RIGHT" data-r aria-label="Phải"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="d" data-k="DOWN" data-r aria-label="Xuống"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+  <button class="ok" data-k="ENTER">OK</button></div>
+ <div class="row">
+  <div class="rock"><button data-k="VOLUMEUP" data-r aria-label="Tăng âm lượng"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span id="vol">Âm lượng</span><button data-k="VOLUMEDOWN" data-r aria-label="Giảm âm lượng"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+  <div class="mid"><button data-k="BACK">Quay lại</button><button data-k="MUTE" id="mute">Tắt tiếng</button></div>
+  <div class="rock"><button data-k="CHANNELUP" data-r aria-label="Kênh tiếp"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><span>Kênh</span><button data-k="CHANNELDOWN" data-r aria-label="Kênh trước"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+ </div>
+ <div class="row"><button data-k="REWIND" aria-label="Tua lùi"><svg viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg></button><button data-k="PLAY" aria-label="Phát"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button><button data-k="PAUSE" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button data-k="FASTFORWARD" aria-label="Tua tới"><svg viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg></button></div>
+ <div class="row"><button class="app" data-app="youtube.leanback.v4">YouTube</button><button class="mic pri" aria-label="Nói để tìm"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="app" data-app="netflix">Netflix</button></div>
+</section>
+<section class="pg" id="p-num"></section>
+<section class="pg" id="p-touch">
+ <div id="touch"><div>Vuốt để di chuột<br>Chạm để bấm<br>Vuốt hai ngón để cuộn</div></div>
+ <form id="type"><input id="txt" placeholder="Gõ hoặc nói" enterkeyhint="search" autocomplete="off"><button type="button" class="mic" aria-label="Nhập bằng giọng nói"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
+ <div class="row" style="margin-bottom:10px"><button id="yt" class="sm pri">Tìm trên YouTube</button><button id="snd" class="sm">Gõ vào ô trên tivi</button></div>
+ <div class="row"><button id="era" class="sm">Xóa 1 chữ</button><button id="ent" class="sm">Enter</button><button data-k="BACK" class="sm">Quay lại</button></div>
+</section>
+<section class="pg" id="p-apps"><div class="list" id="apps"></div></section>
+</main>
+<nav>
+<button data-p="main" class="sel"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="8" r="2"/></svg>Điều khiển</button>
+<button data-p="num"><svg viewBox="0 0 24 24"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="4"/></svg>Phím số</button>
+<button data-p="touch"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg>Chuột, chữ</button>
+<button data-p="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Ứng dụng</button>
+</nav>
+<div id="sheet"></div><div id="toast" role="status"></div>
+<script>
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+var why='',st='none',tvs=[],cur='',apps=[],inputs=[],sheet='',tt,offByUser=false;
+var LABEL={none:'Chạm để chọn tivi',connecting:'Đang kết nối…',pairing:'Chờ đồng ý trên tivi',connected:'Đã kết nối',standby:'Tivi đang tắt',offline:'Không thấy tivi',waking:'Đang bật tivi…',rejected:'Chưa được tivi cho phép',certchanged:'Cần ghép nối lại'};
+function toast(t){$('toast').textContent=t;$('toast').className='show';clearTimeout(tt);tt=setTimeout(function(){$('toast').className=''},4500)}
+function curTv(){for(var i=0;i<tvs.length;i++)if(tvs[i].id===cur)return tvs[i]}
+function head(){var t=curTv();$('tv').querySelector('b').textContent=t?t.name:'Chưa có tivi';
+ $('tv').querySelector('em').textContent=(st==='offline'&&offByUser)?'Đã tắt':LABEL[st];document.body.className=st}
+
+/* Phím số */
+(function(){var h='';[['1','2','3'],['4','5','6'],['7','8','9'],['LIST','0','DASH']].forEach(function(r){h+='<div class="row">'+r.map(function(k){return k==='LIST'?'<button data-k="LIST" class="sm">DS kênh</button>':k==='DASH'?'<button data-k="DASH" aria-label="Gạch ngang">–</button>':'<button data-k="'+k+'">'+k+'</button>'}).join('')+'</div>'});
+h+='<div class="row col">'+[['RED','Đỏ','#d9503f'],['GREEN','Lục','#4fae6a'],['YELLOW','Vàng','#f2d13d'],['BLUE','Lam','#4d8fe0']].map(function(c){return '<button data-k="'+c[0]+'"><b style="background:'+c[2]+'"></b>'+c[1]+'</button>'}).join('')+'</div>';
+h+='<div class="row col"><button data-k="INFO">Thông tin</button><button data-k="GUIDE">Lịch chiếu</button><button data-k="CC">Phụ đề</button><button data-k="EXIT">Thoát</button></div>';$('p-num').innerHTML=h})();
+
+/* Bấm: gửi ngay lúc chạm xuống, giữ thì lặp */
+function usable(){if(st==='connected')return true;
+ if(st==='none'){openTvs();return false}
+ if(st==='pairing'){toast('Bấm Đồng ý trên màn hình tivi trước đã.');return false}
+ if(st==='rejected'||st==='certchanged'){problem();return false}
+ if(st==='offline'||st==='standby')toast('Tivi đang tắt hoặc khác mạng Wi-Fi. Bấm nút đỏ để bật.');
+ N.retry();return false}
+[].forEach.call(document.querySelectorAll('[data-k]'),function(b){var t1,t2;
+ function end(){clearTimeout(t1);clearInterval(t2);b.classList.remove('on')}
+ b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');N.haptic();if(!usable())return;
+  var k=b.getAttribute('data-k');N.press(k);
+  if(b.hasAttribute('data-r'))t1=setTimeout(function(){t2=setInterval(function(){if(st!=='connected')return end();N.press(k)},130)},420)});
+ b.addEventListener('touchend',end);b.addEventListener('touchcancel',end);
+ b.addEventListener('click',function(){if(usable())N.press(b.getAttribute('data-k'))})});
+$('pw').onclick=function(){N.haptic();if(st==='none')return openTvs();if(st==='rejected'||st==='certchanged')return problem();
+ if(st==='pairing')return usable();offByUser=st==='connected';N.power()};
+function launch(id){N.haptic();if(usable())N.launch(id)}
+[].forEach.call(document.querySelectorAll('[data-app]'),function(b){b.onclick=function(){launch(b.getAttribute('data-app'))}});
+$('src').onclick=function(){N.haptic();if(usable())openInputs()};
+
+/* Thanh dưới */
+function page(p){[].forEach.call(document.querySelectorAll('.pg'),function(x){x.classList.toggle('show',x.id==='p-'+p)});
+ [].forEach.call(document.querySelectorAll('nav button'),function(x){x.classList.toggle('sel',x.getAttribute('data-p')===p)});$('txt').blur()}
+[].forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){page(b.getAttribute('data-p'))}});
+
+/* Chuột */
+(function(){var t=$('touch'),x,y,mv,n,ax=0,ay=0,raf=0,t0;
+ function mid(e){var a=0,b=0,l=e.touches.length;for(var i=0;i<l;i++){a+=e.touches[i].clientX;b+=e.touches[i].clientY}return[a/l,b/l]}
+ function flush(){raf=0;var dx=Math.round(ax),dy=Math.round(ay);if(!dx&&!dy)return;
+  if(n>1){var s=Math.round(ay/8);if(s){N.scroll(s);ay-=s*8}ax=0}else{N.move(dx,dy);ax-=dx;ay-=dy}}
+ t.addEventListener('touchstart',function(e){e.preventDefault();if(e.touches.length===1){mv=0;t0=Date.now();n=1}n=Math.max(n,e.touches.length);var m=mid(e);x=m[0];y=m[1];ax=ay=0});
+ t.addEventListener('touchmove',function(e){e.preventDefault();if(st!=='connected')return;var m=mid(e),dx=m[0]-x,dy=m[1]-y;x=m[0];y=m[1];mv+=Math.abs(dx)+Math.abs(dy);
+  var g=n>1?1:1.4+Math.min(2,Math.sqrt(dx*dx+dy*dy)/10);ax+=dx*g;ay+=dy*g;if(!raf)raf=requestAnimationFrame(flush)});
+ t.addEventListener('touchend',function(e){if(e.touches.length){var m=mid(e);x=m[0];y=m[1];return}
+  if(n===1&&mv<8&&Date.now()-t0<350){N.haptic();if(usable())N.click()}})})();
+var kb=null,front='';
+function val(){var v=$('txt').value.trim();if(!v)toast('Gõ hoặc nói nội dung trước đã.');return v}
+function search(v){if(!usable())return;var cold=front.indexOf('youtube')!==0;N.youtube(v);$('txt').blur();toast('Đang tìm trên YouTube: '+v+(cold?'. Nếu tivi chỉ mở trang chủ, bấm Tìm trên YouTube lần nữa.':''))}
+function typeIn(v){if(!usable())return;
+ if(kb===false){if(front.indexOf('youtube')===0)return search(v);return toast('Tivi chưa mở ô nhận chữ. Chọn ô nhập trên tivi trước. YouTube, Netflix có bàn phím riêng nên không nhận chữ từ điện thoại.')}
+ N.text(v);$('txt').value='';toast('Đã gửi: '+v)}
+function auto(v){kb===true?typeIn(v):search(v)}
+$('type').onsubmit=function(e){e.preventDefault();var v=val();if(v)auto(v)};
+$('yt').onclick=function(){N.haptic();var v=val();if(v)search(v)};
+$('snd').onclick=function(){N.haptic();var v=val();if(v)typeIn(v)};
+[].forEach.call(document.querySelectorAll('.mic'),function(b){b.onclick=function(){N.haptic();if(usable())N.voice()}});
+$('era').onclick=function(){N.haptic();if(usable())N.erase()};
+$('ent').onclick=function(){N.haptic();if(usable()){if(kb===false)N.press('ENTER');else N.enter()}};
+
+/* Ứng dụng, nguồn vào */
+var order=[],sorting=false,DEF=['youtube.leanback.v4','netflix'];
+function sorted(){var o=order.length?order:DEF;function k(a){var i=o.indexOf(a.id);return i<0?1e6:i}
+ return apps.slice().sort(function(a,b){return k(a)-k(b)||a.title.localeCompare(b.title)})}
+/* Hai ứng dụng đầu danh sách nằm ở màn Điều khiển */
+function quick(){var a=sorted(),b=document.querySelectorAll('[data-app]');for(var i=0;i<2;i++)if(a[i]){b[i].setAttribute('data-app',a[i].id);b[i].textContent=a[i].title}}
+function drawApps(){var l=$('apps');l.textContent='';if(!apps.length){sorting=false;l.appendChild(el('h2','','Danh sách ứng dụng hiện ra khi đã kết nối với tivi.'));return}
+ var h=el('div','ah'),b=el('button',sorting?'pri':'',sorting?'Xong':'Sắp xếp');
+ h.appendChild(el('h2','',sorting?'Giữ ☰ rồi kéo. Hai ứng dụng đầu hiện ở màn Điều khiển.':'Chạm để mở trên tivi'));h.appendChild(b);l.appendChild(h);
+ b.onclick=function(){N.haptic();sorting=!sorting;drawApps();l.scrollTop=0};
+ var g=el('div',sorting?'so':'gr');l.appendChild(g);
+ sorted().forEach(function(a){if(!sorting){var x=el('button','it',a.title);x.onclick=function(){launch(a.id)};g.appendChild(x);return}
+  var r=el('div','sr');r.setAttribute('data-id',a.id);r.appendChild(el('span','',a.title));
+  var u=el('button','',null);u.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M7 13l5-5 5 5"/></svg>';u.setAttribute('aria-label','Đưa '+a.title+' lên đầu');
+  u.onclick=function(){N.haptic();g.insertBefore(r,g.firstChild);keep(g);l.scrollTop=0};r.appendChild(u);
+  var m=el('button','grip','☰');m.setAttribute('aria-label','Kéo '+a.title);r.appendChild(m);drag(m,r,g,l);g.appendChild(r)})}
+function keep(g){order=[].map.call(g.children,function(x){return x.getAttribute('data-id')});N.saveOrder(JSON.stringify(order));quick()}
+function drag(m,r,g,l){var y,off,t;
+ function place(){var top=g.getBoundingClientRect().top+r.offsetTop;r.style.transform='translateY('+(y-off-top)+'px)'}
+ function step(){var c=y-off+r.offsetHeight/2,p=r.previousElementSibling,n=r.nextElementSibling,q;
+  while(p&&(q=p.getBoundingClientRect(),c<q.top+q.height/2)){g.insertBefore(p,r.nextSibling);p=r.previousElementSibling}
+  n=r.nextElementSibling;while(n&&(q=n.getBoundingClientRect(),c>q.top+q.height/2)){g.insertBefore(n,r);n=r.nextElementSibling}place()}
+ m.addEventListener('touchstart',function(e){e.preventDefault();N.haptic();y=e.touches[0].clientY;off=y-r.getBoundingClientRect().top;r.classList.add('drag');
+  t=setInterval(function(){var b=l.getBoundingClientRect(),d=y<b.top+50?-9:y>b.bottom-50?9:0;if(d){l.scrollTop+=d;step()}},16)});
+ m.addEventListener('touchmove',function(e){e.preventDefault();y=e.touches[0].clientY;step()});
+ function end(){clearInterval(t);r.classList.remove('drag');r.style.transform='';keep(g)}
+ m.addEventListener('touchend',end);m.addEventListener('touchcancel',end)}
+function show(name){sheet=name;$('sheet').className='show';$('sheet').textContent='';$('sheet').scrollTop=0}
+function hide(){sheet='';$('sheet').className=''}
+function add(e){$('sheet').appendChild(e);return e}
+function btn(t,f,c){var b=add(el('button','b '+(c||''),t));b.onclick=f;return b}
+function openInputs(){show('inputs');add(el('h1','','Nguồn vào'));if(!inputs.length)add(el('p','','Tivi chưa gửi danh sách nguồn vào.'));
+ inputs.forEach(function(i){var b=add(el('button','it',i.title));b.onclick=function(){N.input(i.id);hide()}});btn('Đóng',hide)}
+
+/* Danh sách tivi */
+function openTvs(){show('tvs');add(el('h1','',tvs.length?'Tivi của bạn':'Thêm tivi'));
+ tvs.forEach(function(t){var r=add(el('div','tvr')),b=el('button','it'+(t.id===cur?' cur':''),t.name);b.appendChild(el('small','',t.ip));
+  b.onclick=function(){offByUser=false;apps=[];inputs=[];drawApps();N.select(t.id);hide()};var e=el('button','e','Sửa');e.onclick=function(){openEdit(t)};r.appendChild(b);r.appendChild(e)});
+ if(!tvs.length)add(el('p','','Bật tivi LG lên, để điện thoại và tivi chung một mạng nhà, rồi bấm Dò tìm.'));
+ btn(tvs.length?'Dò tìm tivi khác':'Dò tìm tivi',scan,'pri');btn('Nhập địa chỉ IP',openIp);if(tvs.length)btn('Đóng',hide)}
+function scan(){show('scan');add(el('h1','','Đang dò tìm tivi'));add(el('div','spin'));add(el('p','','Có thể mất tới 15 giây.'));btn('Hủy',openTvs);N.scan()}
+function found(d){if(sheet!=='scan')return;show('found');add(el('h1','',d.list.length?'Chọn tivi':'Chưa thấy tivi'));
+ d.list.forEach(function(t){var r=add(el('div','tvr')),b=el('button','it',t.name);b.appendChild(el('small','',t.ip));b.onclick=function(){offByUser=false;N.add(t.ip,t.name,t.uuid||'');hide()};r.appendChild(b)});
+ if(!d.list.length)add(el('p','',d.wifi?(window.IOS?'Nếu iPhone vừa hỏi quyền mạng nội bộ, chọn Cho phép rồi dò lại. ':'')+'Kiểm tra tivi đã bật và cùng mạng với điện thoại. Cũng có thể nhập IP: trên tivi vào Cài đặt, Mạng, xem địa chỉ IP.':'Điện thoại chưa vào Wi-Fi. Kết nối Wi-Fi rồi dò lại.'));
+ btn('Dò lại',scan,d.list.length?'':'pri');btn('Nhập địa chỉ IP',openIp);btn('Đóng',function(){tvs.length?openTvs():hide()})}
+function field(l,v,p,m){add(el('label','',l));var i=add(el('input'));i.value=v||'';i.placeholder=p||'';if(m)i.setAttribute('inputmode',m);i.setAttribute('aria-label',l);return i}
+var IP=/^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}$/,MAC=/^([0-9a-f]{2}[:-]?){5}[0-9a-f]{2}$/i;
+function openIp(){show('ip');add(el('h1','','Nhập địa chỉ IP'));add(el('p','','Trên tivi: Cài đặt, Mạng, chọn kết nối đang dùng để xem địa chỉ IP.'));
+ var i=field('Địa chỉ IP','','192.168.1.20','decimal');btn('Kết nối',function(){var v=i.value.trim().replace(/,/g,'.');if(!IP.test(v))return toast('Địa chỉ IP chưa đúng, ví dụ 192.168.1.20');N.add(v,'Tivi LG','');hide()},'pri');btn('Quay lại',openTvs)}
+function openEdit(t){show('edit');add(el('h1','','Sửa tivi'));var n=field('Tên',t.name),i=field('Địa chỉ IP',t.ip,'','decimal'),m=field('Địa chỉ MAC, dùng để bật tivi',t.mac,'Tự lưu sau lần kết nối đầu');
+ btn('Lưu',function(){var ip=i.value.trim().replace(/,/g,'.'),mc=m.value.trim();if(!IP.test(ip))return toast('Địa chỉ IP chưa đúng.');if(mc&&!MAC.test(mc))return toast('Địa chỉ MAC gồm 12 ký tự, ví dụ A8:23:FE:01:02:03');N.edit(t.id,n.value.trim()||'Tivi LG',ip,mc);hide()},'pri');
+ var armed=false,x=btn('Xóa tivi này',function(){if(!armed){armed=true;x.textContent='Bấm lần nữa để xóa';return}N.remove(t.id);hide()});btn('Quay lại',openTvs)}
+function problem(){show('problem');var c=st==='certchanged';add(el('h1','',c?'Cần ghép nối lại':'Tivi chưa cho phép'));
+ add(el('p','',c?'Mã nhận dạng của tivi khác với lần trước. Thường là do tivi vừa cập nhật hoặc khôi phục cài đặt. Nếu đúng là tivi của bạn, hãy ghép nối lại.':'Bấm Ghép nối lại, rồi chọn Đồng ý trên màn hình tivi.'));
+ if(!c&&why)add(el('p','','Tivi trả lời: '+why));
+ btn('Ghép nối lại',function(){N.repair();hide()},'pri');btn('Chọn tivi khác',openTvs)}
+function pairing(){show('pairing');add(el('h1','','Bấm Đồng ý trên tivi'));add(el('div','spin'));add(el('p','','Tivi đang hiện yêu cầu kết nối. Dùng điều khiển của tivi chọn Đồng ý. Chỉ cần làm một lần.'));btn('Chọn tivi khác',openTvs)}
+$('tv').onclick=openTvs;
+
+function onNative(t,d){
+ if(t==='tvs'){tvs=d.list;cur=d.current;head();if(sheet==='tvs')openTvs()}
+ else if(t==='state'){var o=st;st=d;if(d!=='connected'){kb=null;front=''}else offByUser=false;head();
+  if(d==='pairing')pairing();else if(sheet==='pairing')hide();
+  if(d==='rejected'||d==='certchanged')problem();else if(sheet==='problem')hide();
+  if(d==='none'&&!tvs.length&&!sheet)openTvs();
+  if(o==='waking'&&(d==='offline'||d==='standby'))toast('Chưa bật được. Trên tivi, vào Cài đặt và bật mục cho phép bật tivi bằng Wi-Fi hoặc điện thoại.')}
+ else if(t==='why')why=d
+ else if(t==='kb')kb=d
+ else if(t==='listen'){if(d){toast('Đang nghe, bạn nói đi…');clearTimeout(tt)}else $('toast').className=''}
+ else if(t==='front')front=d
+ else if(t==='voice'){$('txt').value=d;auto(d)}
+ else if(t==='apps'){apps=d;if(!sorting)drawApps();quick()}
+ else if(t==='order'){try{order=JSON.parse(d)}catch(e){order=[]}}
+ else if(t==='inputs'){inputs=d}
+ else if(t==='volume'){$('vol').textContent=d.v>=0?'Âm lượng '+d.v:'Âm lượng';$('mute').textContent=d.m?'Bật tiếng':'Tắt tiếng'}
+ else if(t==='found')found(d)
+ else if(t==='error')toast({novoice:window.IOS?'Vào Cài đặt của iPhone, mở mục Điều khiển Tivi, bật Micro và Nhận dạng giọng nói.':'Điện thoại chưa có dịch vụ nhận giọng nói. Cài hoặc bật ứng dụng Google, hoặc bấm micro trên bàn phím.',nomac:'Chưa có địa chỉ MAC. Bật tivi bằng điều khiển thường và kết nối một lần, app sẽ tự lưu.',launch:'Tivi không mở được ứng dụng này.',input:'Không chuyển được nguồn vào.',text:'Chọn một ô nhập chữ trên tivi trước, rồi gửi lại.',power:'Tivi không nhận lệnh tắt.'}[d]||'Tivi không nhận lệnh.')}
+function goBack(){if(sheet){if((sheet==='edit'||sheet==='ip'||sheet==='scan'||sheet==='found')&&true)openTvs();else hide();return true}
+ if(!$('p-main').classList.contains('show')){page('main');return true}return false}
+drawApps();head();N.ready();
+</script></body></html>

@@ -1,0 +1,36 @@
+name: Tao file IPA
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ipa:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bien dich
+        run: |
+          set -e
+          APP=build/Payload/DieuKhienTivi.app
+          mkdir -p "$APP"
+          xcrun -sdk iphoneos swiftc -swift-version 5 -O -parse-as-library \
+            -target arm64-apple-ios15.0 -module-name DieuKhienTivi \
+            Sources/*.swift -o "$APP/DieuKhienTivi"
+          cp Resources/* "$APP/"
+          cp Info.plist "$APP/Info.plist"
+          plutil -convert binary1 "$APP/Info.plist"
+          codesign -f -s - "$APP"
+          (cd build && zip -qry ../DieuKhienTivi.ipa Payload)
+          ls -la DieuKhienTivi.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DieuKhienTivi
+          path: DieuKhienTivi.ipa
+      - name: Dua len muc Releases
+        if: github.ref_name == github.event.repository.default_branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view ios >/dev/null 2>&1 || gh release create ios --title "Dieu khien Tivi cho iPhone" --notes "Tai DieuKhienTivi.ipa roi ky va cai bang Sideloadly."
+          gh release upload ios DieuKhienTivi.ipa --clobber

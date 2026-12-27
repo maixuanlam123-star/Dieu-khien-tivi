@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Điều khiển Tivi</title>
 <style>
-:root{--bg:#16211f;--key:#243532;--edge:#35504a;--down:#3f5f58;--ink:#eef3ec;--dim:#a3b5ae;--sun:#f2b33d;--red:#d9503f;--ok:#7fce9a}
+:root{--bg:#23292c;--key:#343b3e;--edge:#4b5558;--down:#4d5a5b;--ink:#eef1f0;--dim:#a9b2b3;--sun:#f6bd4f;--red:#c33636;--ok:#74d79a;--off:#f07a72}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{height:100%;background:var(--bg);color:var(--ink);font:16px/1.35 Roboto,"Noto Sans",sans-serif;overflow:hidden}
 body{display:flex;flex-direction:column}
@@ -23,13 +23,6 @@ main{flex:1;min-height:0;position:relative}
 .pg.show{display:flex}
 .row{display:flex;margin:0 -5px}.row>*{flex:1;margin:0 5px}
 #p-main{justify-content:space-between}
-#pad{position:relative;flex-shrink:0;width:230px;height:230px;width:min(64vw,36vh,290px);height:min(64vw,36vh,290px);margin:4px auto;border-radius:50%;background:var(--key);overflow:hidden}
-#pad button{position:absolute;background:none;border-radius:0;padding:0}
-#pad .u,#pad .d{left:25%;width:50%;height:31%}#pad .u{top:0}#pad .d{bottom:0}
-#pad .l,#pad .r{top:25%;height:50%;width:31%}#pad .l{left:0}#pad .r{right:0}
-#pad .on{background:var(--down)}
-#pad .ok{left:31%;top:31%;width:38%;height:38%;border-radius:50%;background:var(--sun);color:#16211f;font-weight:700;font-size:20px;min-width:0;min-height:0}
-#pad .ok.on{background:#ffd27a}
 .rock{display:flex;flex-direction:column;background:var(--key);border-radius:24px;overflow:hidden;text-align:center}
 .rock button{border-radius:0;flex:1;min-height:52px}
 .rock span{font-size:14px;color:var(--dim);line-height:20px}
@@ -41,7 +34,6 @@ main{flex:1;min-height:0;position:relative}
 #p-num .row button.sm{font-size:14px}
 .col button{height:48px!important;font-size:14px!important}
 .col b{display:block;width:26px;height:6px;border-radius:3px;margin:0 auto 5px;pointer-events:none}
-#touch{flex:1;border-radius:24px;background:var(--key);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--dim);touch-action:none;padding:8px;min-height:0;overflow:hidden;margin-bottom:12px}
 #type{display:flex;margin-bottom:10px}
 input{font:inherit;color:var(--ink);background:#0f1816;border:1px solid var(--edge);border-radius:14px;padding:0 14px;height:50px;width:100%;min-width:0;-webkit-user-select:text;user-select:text}
 input:focus{outline:2px solid var(--sun);outline-offset:-1px}
@@ -75,9 +67,66 @@ nav button svg{margin-bottom:2px}nav .sel{color:var(--sun)}
 .spin{height:4px;border-radius:2px;background:var(--key);overflow:hidden;margin-bottom:16px}
 .spin:after{content:"";display:block;width:35%;height:100%;background:var(--sun);animation:s 1.2s infinite ease-in-out alternate}
 @keyframes s{to{transform:translateX(186%)}}
-@media (max-height:680px){#pad{width:160px;height:160px;margin:0 auto}#p-main button{min-height:42px}.rock button{min-height:42px!important}.mid button+button{margin-top:8px}}
-@media (max-height:470px){nav{display:none}}
-@media (prefers-reduced-motion:reduce){.spin:after{animation:none;width:100%}}
+
+/* ===== Nổi khối ===== */
+html{background:#0e1214}
+body{background:linear-gradient(180deg,#23292c 0,rgba(35,41,44,0) 110px),radial-gradient(120% 75% at 12% 8%,#3a4245 0,#262d30 38%,#161b1d 72%,#0e1214 100%)}
+button{--f:linear-gradient(168deg,#4d5558 0,#3a4144 38%,#2a3033 100%);--b:inset 0 0 0 1px rgba(190,205,205,.2),inset 0 1.5px 1px rgba(255,255,255,.28),inset 0 -3px 4px rgba(0,0,0,.35);
+ background:var(--f);box-shadow:var(--b),0 0 0 1.5px #14181a,0 5px 9px rgba(0,0,0,.55);text-shadow:0 1px 2px rgba(0,0,0,.6);transition:transform .06s}
+button.on,button:active{background:linear-gradient(168deg,#262c2e,#363e40);box-shadow:inset 0 2px 6px rgba(0,0,0,.7),inset 0 0 0 1px rgba(190,205,205,.14),0 0 0 1.5px #14181a;transform:translateY(2px)}
+.pri{background:linear-gradient(168deg,#ffd982 0,#f8be4e 45%,#e89a2c 100%)!important;color:#3a2806;text-shadow:0 1px 0 rgba(255,255,255,.35);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.7),inset 0 -3px 5px rgba(150,80,0,.35),0 0 0 1.5px #14181a,0 0 14px rgba(246,180,70,.4)}
+.pri.on,.pri:active{background:linear-gradient(168deg,#dd9a36,#f0b346)!important;box-shadow:inset 0 2px 6px rgba(110,55,0,.6),0 0 0 1.5px #14181a}
+#tv,nav button,.sr button,#seg button{background:none;box-shadow:none}
+#tv:active,nav button:active,.sr button:active,#seg button:active{background:none;box-shadow:none;transform:none;opacity:.7}
+#tv i{background:var(--off);box-shadow:0 0 6px currentColor}
+.none #tv i{background:var(--dim)}
+#pw{color:#ff9d93;background:radial-gradient(circle at 38% 28%,#dd5450 0,#b22c2f 48%,#771a1e 100%);box-shadow:inset 0 2px 2px rgba(255,190,180,.55),inset 0 -4px 6px rgba(50,0,0,.5),0 0 0 3px #1a1e20,0 0 0 4.5px #7d8587,0 6px 11px rgba(0,0,0,.6)}
+#pw svg{color:#ffc9c2;width:27px;height:27px}
+#pw:active{background:radial-gradient(circle at 50% 60%,#a62a2c,#6b1519);box-shadow:inset 0 3px 7px rgba(30,0,0,.8),0 0 0 3px #1a1e20,0 0 0 4.5px #7d8587}
+#p-main>*+*{margin-top:13px}
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:13px -16px 0;padding:0 16px}
+#pad{position:relative;flex-shrink:0;width:230px;height:230px;width:min(64vw,30vh,300px);height:min(64vw,30vh,300px);border-radius:50%;
+ background:linear-gradient(150deg,#5a6966,#2a3432 55%,#1d2524);box-shadow:0 0 0 1.5px #0f1314,inset 0 2px 2px rgba(220,240,235,.35),0 10px 20px rgba(0,0,0,.6);animation:in .18s}
+#pad:before{content:"";position:absolute;top:4%;left:4%;right:4%;bottom:4%;border-radius:50%;background:#121817}
+#pad button{position:absolute;top:5%;left:5%;width:90%;height:90%;min-width:0;min-height:0;padding:0;border-radius:50%;background:radial-gradient(circle,#26302e 34%,#3c4a47 48%,#465552 60%,#364340 70%);box-shadow:none;transform:none;transition:none}
+#pad .u{-webkit-clip-path:polygon(1.2% 0,98.8% 0,50% 48.8%);clip-path:polygon(1.2% 0,98.8% 0,50% 48.8%)}
+#pad .d{-webkit-clip-path:polygon(1.2% 100%,98.8% 100%,50% 51.2%);clip-path:polygon(1.2% 100%,98.8% 100%,50% 51.2%)}
+#pad .l{-webkit-clip-path:polygon(0 1.2%,0 98.8%,48.8% 50%);clip-path:polygon(0 1.2%,0 98.8%,48.8% 50%)}
+#pad .r{-webkit-clip-path:polygon(100% 1.2%,100% 98.8%,51.2% 50%);clip-path:polygon(100% 1.2%,100% 98.8%,51.2% 50%)}
+#pad .on{background:radial-gradient(circle,#1c2422 34%,#26312e 50%,#2d3a37 70%)}
+#pad svg{position:absolute;width:30px;height:30px;margin:-15px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7))}
+#pad .u svg{left:50%;top:14.5%}#pad .d svg{left:50%;top:85.5%}#pad .l svg{left:14.5%;top:50%}#pad .r svg{left:85.5%;top:50%}
+#pad .ok{top:31%;left:31%;width:38%;height:38%;z-index:1;color:#4a3208;font-weight:700;font-size:21px;text-shadow:0 1px 0 rgba(255,255,255,.4);
+ background:radial-gradient(circle at 40% 25%,#ffe09a 0,#f9c255 45%,#e8962c 100%);box-shadow:inset 0 2px 2px rgba(255,255,255,.7),inset 0 -5px 8px rgba(160,80,0,.35),0 0 0 6px #1c2423,0 0 0 7.5px #4a5855,0 0 22px 6px rgba(246,180,70,.35)}
+#pad .ok.on{background:radial-gradient(circle at 50% 60%,#f3b84c,#d98a26);box-shadow:inset 0 3px 8px rgba(110,50,0,.6),0 0 0 6px #1c2423,0 0 0 7.5px #4a5855}
+#ms{display:none;flex-direction:column;width:100%;max-width:428px;flex:1;min-height:0;animation:in .18s}
+@keyframes in{from{opacity:.2;transform:scale(.96)}}
+.mouse #ms{display:flex}.mouse #pad,.mouse #r-med,.mouse #r-app{display:none}
+#touch{flex:1;min-height:60px;border-radius:22px;display:flex;align-items:center;justify-content:center;text-align:center;color:#b9c3c2;touch-action:none;overflow:hidden;margin-bottom:12px;
+ background:linear-gradient(160deg,#48544f,#333d3b 50%,#28302f);box-shadow:0 0 0 1.5px #14181a,inset 0 0 0 1.5px rgba(190,215,210,.35),inset 0 0 0 4px #1d2423,inset 0 0 22px rgba(160,200,190,.22),0 6px 12px rgba(0,0,0,.5)}
+#ms .row>button{padding:0 4px;white-space:nowrap}#ms .row>.pri{flex:1.45}
+#seg{display:flex;align-self:center;padding:3px;border-radius:19px;background:#12171a;box-shadow:inset 0 1px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.07);touch-action:none}
+#seg button{min-height:34px;font-size:14px;padding:0 20px;border-radius:16px;color:var(--dim)}
+#seg .sel,#seg .sel:active{color:var(--sun);background:linear-gradient(168deg,#434b4e,#2c3235);box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 1px 3px rgba(0,0,0,.6);opacity:1}
+.rock{background:#1a1f21;padding:3px;box-shadow:0 0 0 1.5px #0f1314,inset 0 0 0 1px rgba(190,205,205,.28),0 6px 11px rgba(0,0,0,.55);border-radius:20px}
+.rock button{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.22);border-radius:0}
+.rock button:first-child{border-radius:17px 17px 0 0}.rock button:last-child{border-radius:0 0 17px 17px;box-shadow:inset 0 -2px 3px rgba(0,0,0,.4)}
+.rock button.on{transform:none;box-shadow:inset 0 2px 7px rgba(0,0,0,.75)}
+.rock span{line-height:28px;background:linear-gradient(180deg,#1f2527,#33393c 90%);color:#c0c8c8}
+.sr{background:linear-gradient(168deg,#474f52,#343b3e 45%,#282e31);box-shadow:inset 0 0 0 1px rgba(190,205,205,.2),inset 0 1.5px 1px rgba(255,255,255,.25),0 0 0 1.5px #14181a,0 4px 8px rgba(0,0,0,.5)}
+.sr.drag{background:linear-gradient(168deg,#5d6a6a,#414c4d)}
+.list{margin:0 -16px;padding:2px 16px}
+input{background:#171c1e;border-color:#3f4a4c;box-shadow:inset 0 2px 5px rgba(0,0,0,.6)}
+.cur{box-shadow:var(--b),0 0 0 2px var(--sun)}
+nav{border-top:1.5px solid #434b4d;background:linear-gradient(180deg,#1e2426,#0e1214);padding:4px 8px 2px}
+nav button{position:relative;border-radius:0}
+nav .sel{text-shadow:none;background:radial-gradient(46% 80% at 50% 0,rgba(246,189,79,.3),rgba(246,189,79,0))}
+nav .sel:before{content:"";position:absolute;top:-5.5px;left:26%;right:26%;height:2.5px;border-radius:2px;background:var(--sun);box-shadow:0 0 8px var(--sun)}
+#sheet{background:linear-gradient(180deg,#23292c,#14191b)}
+.spin{background:#12171a}
+@media (max-height:680px){#p-main>*+*,#p-main #stage{margin-top:8px}#pad{width:148px;height:148px}#p-main button{min-height:42px}#p-main #seg button{min-height:30px}.rock button{min-height:36px!important}.rock span{line-height:22px}.mid button+button{margin-top:8px}#touch{margin-bottom:8px}#type{margin-bottom:8px}}
+@media (max-height:540px){.mouse #r-top,.mouse #r-vol{display:none}.kbd nav{display:none}}
+@media (prefers-reduced-motion:reduce){#pad,#ms{animation:none}.spin:after{animation:none;width:100%}}
 #toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:428px;margin:auto;background:var(--ink);color:#16211f;border-radius:14px;padding:12px 16px;display:none;z-index:9}
 #toast.show{display:block}
 </style></head>
@@ -86,34 +135,31 @@ nav button svg{margin-bottom:2px}nav .sel{color:var(--sun)}
 <button id="pw" aria-label="Bật tắt tivi"><svg viewBox="0 0 24 24"><path d="M12 3v9M6.5 6.8a8 8 0 1 0 11 0"/></svg></button></header>
 <main>
 <section class="pg show" id="p-main">
- <div class="row"><button data-k="HOME" class="sm">Trang chủ</button><button id="src" class="sm">Nguồn vào</button><button data-k="MENU" class="sm">Cài đặt</button></div>
- <div id="pad">
+ <div class="row" id="r-top"><button data-k="HOME" class="sm">Trang chủ</button><button id="src" class="sm">Nguồn vào</button><button data-k="MENU" class="sm">Cài đặt</button></div>
+ <div id="stage"><div id="pad">
   <button class="u" data-k="UP" data-r aria-label="Lên"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
   <button class="l" data-k="LEFT" data-r aria-label="Trái"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
   <button class="r" data-k="RIGHT" data-r aria-label="Phải"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="d" data-k="DOWN" data-r aria-label="Xuống"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
   <button class="ok" data-k="ENTER">OK</button></div>
- <div class="row">
+  <div id="ms"><div id="touch"><div>Vuốt để di chuột<br>Chạm để bấm<br>Vuốt hai ngón để cuộn</div></div>
+  <form id="type"><input id="txt" placeholder="Gõ hoặc nói" enterkeyhint="search" autocomplete="off"><button type="button" class="mic" aria-label="Nhập bằng giọng nói"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
+  <div class="row"><button id="yt" class="sm pri">Tìm YouTube</button><button id="snd" class="sm">Gõ vào ô</button><button id="era" class="sm">Xóa</button><button id="ent" class="sm">Enter</button></div></div></div>
+ <div id="seg"><button data-m="0">Phím</button><button data-m="1">Chuột, chữ</button></div>
+ <div class="row" id="r-vol">
   <div class="rock"><button data-k="VOLUMEUP" data-r aria-label="Tăng âm lượng"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span id="vol">Âm lượng</span><button data-k="VOLUMEDOWN" data-r aria-label="Giảm âm lượng"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
   <div class="mid"><button data-k="BACK">Quay lại</button><button data-k="MUTE" id="mute">Tắt tiếng</button></div>
   <div class="rock"><button data-k="CHANNELUP" data-r aria-label="Kênh tiếp"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><span>Kênh</span><button data-k="CHANNELDOWN" data-r aria-label="Kênh trước"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
  </div>
- <div class="row"><button data-k="REWIND" aria-label="Tua lùi"><svg viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg></button><button data-k="PLAY" aria-label="Phát"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button><button data-k="PAUSE" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button data-k="FASTFORWARD" aria-label="Tua tới"><svg viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg></button></div>
- <div class="row"><button class="app" data-app="youtube.leanback.v4">YouTube</button><button class="mic pri" aria-label="Nói để tìm"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="app" data-app="netflix">Netflix</button></div>
+ <div class="row" id="r-med"><button data-k="REWIND" aria-label="Tua lùi"><svg viewBox="0 0 24 24"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"/></svg></button><button data-k="PLAY" aria-label="Phát"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button><button data-k="PAUSE" aria-label="Tạm dừng"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button data-k="FASTFORWARD" aria-label="Tua tới"><svg viewBox="0 0 24 24"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg></button></div>
+ <div class="row" id="r-app"><button class="app" data-app="youtube.leanback.v4">YouTube</button><button class="mic pri" aria-label="Nói để tìm"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="app" data-app="netflix">Netflix</button></div>
 </section>
 <section class="pg" id="p-num"></section>
-<section class="pg" id="p-touch">
- <div id="touch"><div>Vuốt để di chuột<br>Chạm để bấm<br>Vuốt hai ngón để cuộn</div></div>
- <form id="type"><input id="txt" placeholder="Gõ hoặc nói" enterkeyhint="search" autocomplete="off"><button type="button" class="mic" aria-label="Nhập bằng giọng nói"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
- <div class="row" style="margin-bottom:10px"><button id="yt" class="sm pri">Tìm trên YouTube</button><button id="snd" class="sm">Gõ vào ô trên tivi</button></div>
- <div class="row"><button id="era" class="sm">Xóa 1 chữ</button><button id="ent" class="sm">Enter</button><button data-k="BACK" class="sm">Quay lại</button></div>
-</section>
 <section class="pg" id="p-apps"><div class="list" id="apps"></div></section>
 </main>
 <nav>
 <button data-p="main" class="sel"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="8" r="2"/></svg>Điều khiển</button>
 <button data-p="num"><svg viewBox="0 0 24 24"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01" stroke-width="4"/></svg>Phím số</button>
-<button data-p="touch"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-3 6z"/></svg>Chuột, chữ</button>
 <button data-p="apps"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Ứng dụng</button>
 </nav>
 <div id="sheet"></div><div id="toast" role="status"></div>
@@ -125,7 +171,8 @@ var LABEL={none:'Chạm để chọn tivi',connecting:'Đang kết nối…',pai
 function toast(t){$('toast').textContent=t;$('toast').className='show';clearTimeout(tt);tt=setTimeout(function(){$('toast').className=''},4500)}
 function curTv(){for(var i=0;i<tvs.length;i++)if(tvs[i].id===cur)return tvs[i]}
 function head(){var t=curTv();$('tv').querySelector('b').textContent=t?t.name:'Chưa có tivi';
- $('tv').querySelector('em').textContent=(st==='offline'&&offByUser)?'Đã tắt':LABEL[st];document.body.className=st}
+ $('tv').querySelector('em').textContent=(st==='offline'&&offByUser)?'Đã tắt':LABEL[st];document.body.className=st;
+}
 
 /* Phím số */
 (function(){var h='';[['1','2','3'],['4','5','6'],['7','8','9'],['LIST','0','DASH']].forEach(function(r){h+='<div class="row">'+r.map(function(k){return k==='LIST'?'<button data-k="LIST" class="sm">DS kênh</button>':k==='DASH'?'<button data-k="DASH" aria-label="Gạch ngang">–</button>':'<button data-k="'+k+'">'+k+'</button>'}).join('')+'</div>'});
@@ -139,13 +186,25 @@ function usable(){if(st==='connected')return true;
  if(st==='rejected'||st==='certchanged'){problem();return false}
  if(st==='offline'||st==='standby')toast('Tivi đang tắt hoặc khác mạng Wi-Fi. Bấm nút đỏ để bật.');
  N.retry();return false}
-[].forEach.call(document.querySelectorAll('[data-k]'),function(b){var t1,t2;
- function end(){clearTimeout(t1);clearInterval(t2);b.classList.remove('on')}
- b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');N.haptic();if(!usable())return;
-  var k=b.getAttribute('data-k');N.press(k);
-  if(b.hasAttribute('data-r'))t1=setTimeout(function(){t2=setInterval(function(){if(st!=='connected')return end();N.press(k)},130)},420)});
- b.addEventListener('touchend',end);b.addEventListener('touchcancel',end);
+[].forEach.call(document.querySelectorAll('[data-k]'),function(b){var t0,t1,t2,x,y,sent,pad=!!b.closest('#pad');
+ function fire(){if(sent)return;sent=true;clearTimeout(t0);N.haptic();if(!usable())return;var k=b.getAttribute('data-k');N.press(k);
+  if(b.hasAttribute('data-r'))t1=setTimeout(function(){t2=setInterval(function(){if(st!=='connected')return end();N.press(k)},130)},420)}
+ function end(){clearTimeout(t0);clearTimeout(t1);clearInterval(t2);b.classList.remove('on')}
+ b.addEventListener('touchstart',function(e){e.preventDefault();b.classList.add('on');sent=false;x=e.touches[0].clientX;y=e.touches[0].clientY;
+  if(pad)t0=setTimeout(fire,110);else fire()});
+ if(pad)b.addEventListener('touchmove',function(e){var t=e.touches[0];if(!sent&&Math.abs(t.clientX-x)+Math.abs(t.clientY-y)>12){sent=true;end()}});
+ b.addEventListener('touchend',function(){if(pad&&!sent){clearTimeout(t0);fire()}end()});b.addEventListener('touchcancel',end);
  b.addEventListener('click',function(){if(usable())N.press(b.getAttribute('data-k'))})});
+/* Vuốt ngang: vòng tròn phím <-> chuột, chữ */
+var mouse=false;
+function mode(m){m=!!m;if(m===mouse&&$('p-main').classList.contains('ini'))return;mouse=m;$('p-main').classList.add('ini');$('p-main').classList.toggle('mouse',m);
+ [].forEach.call(document.querySelectorAll('#seg button'),function(b){b.classList.toggle('sel',(b.getAttribute('data-m')==='1')===m)});if(!m)$('txt').blur()}
+function swipe(el,ok){var x,y,on;
+ el.addEventListener('touchstart',function(e){on=ok(e)&&e.touches.length===1;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ el.addEventListener('touchmove',function(e){if(!on)return;var dx=e.touches[0].clientX-x,dy=e.touches[0].clientY-y;
+  if(Math.abs(dx)>45&&Math.abs(dx)>1.6*Math.abs(dy)){on=false;N.haptic();mode(el.id==='seg'?dx<0:!mouse)}},{passive:true})}
+swipe($('stage'),function(){return !mouse});swipe($('seg'),function(){return true});
+[].forEach.call(document.querySelectorAll('#seg button'),function(b){b.onclick=function(){N.haptic();mode(b.getAttribute('data-m')==='1')}});mode(false);
 $('pw').onclick=function(){N.haptic();if(st==='none')return openTvs();if(st==='rejected'||st==='certchanged')return problem();
  if(st==='pairing')return usable();offByUser=st==='connected';N.power()};
 function launch(id){N.haptic();if(usable())N.launch(id)}
@@ -169,11 +228,12 @@ function page(p){[].forEach.call(document.querySelectorAll('.pg'),function(x){x.
   if(n===1&&mv<8&&Date.now()-t0<350){N.haptic();if(usable())N.click()}})})();
 var kb=null,front='';
 function val(){var v=$('txt').value.trim();if(!v)toast('Gõ hoặc nói nội dung trước đã.');return v}
-function search(v){if(!usable())return;var cold=front.indexOf('youtube')!==0;N.youtube(v);$('txt').blur();toast('Đang tìm trên YouTube: '+v+(cold?'. Nếu tivi chỉ mở trang chủ, bấm Tìm trên YouTube lần nữa.':''))}
+function search(v){if(!usable())return;var cold=front.indexOf('youtube')!==0;N.youtube(v);$('txt').blur();toast('Đang tìm trên YouTube: '+v+(cold?'. Nếu tivi chỉ mở trang chủ, bấm Tìm YouTube lần nữa.':''))}
 function typeIn(v){if(!usable())return;
  if(kb===false){if(front.indexOf('youtube')===0)return search(v);return toast('Tivi chưa mở ô nhận chữ. Chọn ô nhập trên tivi trước. YouTube, Netflix có bàn phím riêng nên không nhận chữ từ điện thoại.')}
  N.text(v);$('txt').value='';toast('Đã gửi: '+v)}
 function auto(v){kb===true?typeIn(v):search(v)}
+$('txt').onfocus=function(){document.documentElement.classList.add('kbd')};$('txt').onblur=function(){document.documentElement.classList.remove('kbd')};
 $('type').onsubmit=function(e){e.preventDefault();var v=val();if(v)auto(v)};
 $('yt').onclick=function(){N.haptic();var v=val();if(v)search(v)};
 $('snd').onclick=function(){N.haptic();var v=val();if(v)typeIn(v)};
@@ -259,6 +319,6 @@ function onNative(t,d){
  else if(t==='found')found(d)
  else if(t==='error')toast({novoice:window.IOS?'Vào Cài đặt của iPhone, mở mục Điều khiển Tivi, bật Micro và Nhận dạng giọng nói.':'Điện thoại chưa có dịch vụ nhận giọng nói. Cài hoặc bật ứng dụng Google, hoặc bấm micro trên bàn phím.',nomac:'Chưa có địa chỉ MAC. Bật tivi bằng điều khiển thường và kết nối một lần, app sẽ tự lưu.',launch:'Tivi không mở được ứng dụng này.',input:'Không chuyển được nguồn vào.',text:'Chọn một ô nhập chữ trên tivi trước, rồi gửi lại.',power:'Tivi không nhận lệnh tắt.'}[d]||'Tivi không nhận lệnh.')}
 function goBack(){if(sheet){if((sheet==='edit'||sheet==='ip'||sheet==='scan'||sheet==='found')&&true)openTvs();else hide();return true}
- if(!$('p-main').classList.contains('show')){page('main');return true}return false}
+ if(!$('p-main').classList.contains('show')){page('main');return true}if(mouse){mode(false);return true}return false}
 drawApps();head();N.ready();
 </script></body></html>

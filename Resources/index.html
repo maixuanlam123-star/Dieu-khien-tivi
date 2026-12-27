@@ -84,8 +84,8 @@ button.on,button:active{background:linear-gradient(168deg,#262c2e,#363e40);box-s
 #pw svg{color:#ffc9c2;width:27px;height:27px}
 #pw:active{background:radial-gradient(circle at 50% 60%,#a62a2c,#6b1519);box-shadow:inset 0 3px 7px rgba(30,0,0,.8),0 0 0 3px #1a1e20,0 0 0 4.5px #7d8587}
 #p-main>*+*{margin-top:13px}
-#stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 -16px;padding:0 16px}
-#pad{position:relative;flex-shrink:0;width:230px;height:230px;width:min(64vw,31vh,300px);height:min(64vw,31vh,300px);border-radius:50%;
+#stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:13px -16px 0;padding:0 16px}
+#pad{position:relative;flex-shrink:0;width:230px;height:230px;width:min(64vw,30vh,300px);height:min(64vw,30vh,300px);border-radius:50%;
  background:linear-gradient(150deg,#5a6966,#2a3432 55%,#1d2524);box-shadow:0 0 0 1.5px #0f1314,inset 0 2px 2px rgba(220,240,235,.35),0 10px 20px rgba(0,0,0,.6);animation:in .18s}
 #pad:before{content:"";position:absolute;top:4%;left:4%;right:4%;bottom:4%;border-radius:50%;background:#121817}
 #pad button{position:absolute;top:5%;left:5%;width:90%;height:90%;min-width:0;min-height:0;padding:0;border-radius:50%;background:radial-gradient(circle,#26302e 34%,#3c4a47 48%,#465552 60%,#364340 70%);box-shadow:none;transform:none;transition:none}
@@ -124,7 +124,7 @@ nav .sel{text-shadow:none;background:radial-gradient(46% 80% at 50% 0,rgba(246,1
 nav .sel:before{content:"";position:absolute;top:-5.5px;left:26%;right:26%;height:2.5px;border-radius:2px;background:var(--sun);box-shadow:0 0 8px var(--sun)}
 #sheet{background:linear-gradient(180deg,#23292c,#14191b)}
 .spin{background:#12171a}
-@media (max-height:680px){#p-main>*+*{margin-top:8px}#pad{width:148px;height:148px}#p-main button{min-height:42px}#p-main #seg button{min-height:30px}.rock button{min-height:36px!important}.rock span{line-height:22px}.mid button+button{margin-top:8px}#touch{margin-bottom:8px}#type{margin-bottom:8px}}
+@media (max-height:680px){#p-main>*+*,#p-main #stage{margin-top:8px}#pad{width:148px;height:148px}#p-main button{min-height:42px}#p-main #seg button{min-height:30px}.rock button{min-height:36px!important}.rock span{line-height:22px}.mid button+button{margin-top:8px}#touch{margin-bottom:8px}#type{margin-bottom:8px}}
 @media (max-height:540px){.mouse #r-top,.mouse #r-vol{display:none}.kbd nav{display:none}}
 @media (prefers-reduced-motion:reduce){#pad,#ms{animation:none}.spin:after{animation:none;width:100%}}
 #toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:428px;margin:auto;background:var(--ink);color:#16211f;border-radius:14px;padding:12px 16px;display:none;z-index:9}

@@ -10,7 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          set -x
+          set -x +e
           A=b/DieuKhienTivi.app; mkdir -p $A out
           xcrun -sdk iphonesimulator swiftc -swift-version 5 -parse-as-library -target arm64-apple-ios15.0-simulator -module-name DieuKhienTivi Sources/*.swift -o $A/DieuKhienTivi 2> out/build.txt
           cp Resources/* $A/; cp Info.plist $A/
@@ -25,7 +25,7 @@ jobs:
           xcrun simctl terminate $D vn.dieukhientivi.app
           H=$(python3 -c "import json;print(json.dumps([{'id':'t1','ip':'127.0.0.1','name':'Tivi thu'}]).encode().hex())")
           xcrun simctl launch $D vn.dieukhientivi.app -tvs "<$H>" -current t1; sleep 10; xcrun simctl io $D screenshot out/2.png
-          ls ~/Library/Logs/DiagnosticReports | grep -i dieu > out/crash.txt
+          ls ~/Library/Logs/DiagnosticReports | grep -i dieu > out/crash.txt || true
           sips -Z 1000 out/*.png
           git config user.name bot; git config user.email bot@users.noreply.github.com
           git add out; git commit -qm "ket qua"; git push
